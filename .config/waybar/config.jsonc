@@ -15,29 +15,24 @@
     "network",
     "pulseaudio",
     "group/tray-expander",
-    "custom/power"
+    "custom/notifications",
   ],
-
   "user": {
     "format": "({work_H}:{work_M}:{work_S} ↑)",
-    "interval": 1,
+    "interval": 1
   },
-
+  "hyprland/window": {
+    "separate-outputs": false
+  },
   "hyprland/workspaces": {
-    "persistent-workspaces": {
-      "*": [
-        1,
-        2,
-        3,
-        4,
-        5
-      ]
-    },
+    "tooltip": false,
     "ignore-workspaces": [
-            "secret"
-        ]
+      "secret"
+    ],
+        "persistent-workspaces": {
+            "*": 1
+        }
   },
-
   "custom/spotify": {
     "interval": 1,
     "return-type": "json",
@@ -46,28 +41,24 @@
     "signal": 8,
     "escape": true
   },
-
   "clock": {
-    "interval": 1,
+    "interval": 15,
     "tooltip-format": "<big>{calendar}</big>",
-    "format": "{:%I:%M %p | %a %d %b} | "
+    "format": "{:%I:%M %p | %A %d %B} | "
   },
-
   "hyprland/language": {
     "format-en": "EN",
     "format-ar": "AR",
     "on-click": "hyprctl switchxkblayout current next"
   },
-
   "network": {
     "format-ethernet": "⇣{bandwidthDownBytes}",
     "interval": 2,
     "format-disconnected": "󰱟",
     "tooltip-format-ethernet": "{ipaddr}"
   },
-
   "pulseaudio": {
-    "scroll-step": 5, // %, can be a float
+    "scroll-step": 5,
     "format": "{icon}  {volume}",
     "format-muted": "shhh..",
     "format-icons": {
@@ -80,7 +71,6 @@
     "tooltip-format": "{volume}% volume",
     "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
   },
-
   "group/tray-expander": {
     "orientation": "inherit",
     "drawer": {
@@ -92,21 +82,35 @@
       "tray"
     ]
   },
-
   "custom/expand-icon": {
     "format": " ",
     "tooltip": false
   },
-
   "tray": {
     "icon-size": 15,
-    "spacing": 7,
+    "spacing": 6,
     "tooltip": false
   },
-
-  "custom/power": {
-    "format": "󰐥",
-    "on-click": "wlogout"
-  }
+    "custom/notifications":{
+    "tooltip": true,
+    "format": "<span size='16pt'>{icon}</span>",
+    "tooltip-format": "Notifications — click for control center",
+    "format-icons": {
+      "notification": "󱅫",
+      "none": "󰂜",
+      "dnd-notification": "󰂠",
+      "dnd-none": "󰪓",
+      "inhibited-notification": "󰂛",
+      "inhibited-none": "󰪑",
+      "dnd-inhibited-notification": "󰂛",
+      "dnd-inhibited-none": "󰪑"
+    },
+    "return-type": "json",
+    "exec-if": "which swaync-client",
+    "exec": "swaync-client -swb",
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "escape": true
+    },
 }
 // vim: ft=jsonc

@@ -32,11 +32,11 @@ autoload -Uz compinit && compinit
 
 #aliases
 alias nvf='fzf -m --preview="bat --color=always {}" | xargs -r nvim'
-alias ls='eza -a --group-directories-first --no-filesize --no-user --no-time --no-permissions'
+alias ls='eza --group-directories-first --icons --no-filesize --no-user --no-time --no-permissions'
 alias ll='eza -alh --no-time --git --icons --group-directories-first'
 alias tree='eza -alh --tree --no-time --git --icons --group-directories-first'
 alias remove='sudo pacman -Rs'
-alias install='sudo pacman -S'
+alias install='sudo pacman -S --needed'
 alias yremove='yay -Rs'
 alias yinstall='yay -S'
 alias vim='nvim'
@@ -44,6 +44,8 @@ alias svim='sudoedit'
 alias c='clear'
 alias grep='grep --color=auto'
 alias nodeserver='npx http-server -c-1 -o -p 8080'
+alias setupdroidcam='sudo modprobe v4l2loopback exclusive_caps=1 card_label="DroidCam"\'
+alias cat='bat'
 
 # History
 HISTSIZE=5000
@@ -82,9 +84,9 @@ setopt globdots
 # Oh-my-posh
 # eval "$(oh-my-posh init zsh --config /home/fares/.config/ohmyposh/catppuccin-mocha.omp.json)"
 # eval "$(oh-my-posh init zsh --config /home/fares/.config/ohmyposh/tokyonight-storm.omp.json)"
-eval "$(oh-my-posh init zsh --config /home/fares/.config/ohmyposh/huvix.omp.json)"
+# eval "$(oh-my-posh init zsh --config /home/fares/.config/ohmyposh/huvix.omp.json)"
 # eval "$(oh-my-posh init zsh --config /home/fares/.config/ohmyposh/zash.omp.json)"
-
+ eval "$(oh-my-posh init zsh --config /home/fares/.config/ohmyposh/test-theme.omp.json)"
 
 export PATH=$PATH:/home/fares/.local/bin
 export EDITOR=nvim

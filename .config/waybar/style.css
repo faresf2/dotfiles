@@ -1,12 +1,4 @@
-@define-color background #232634;
-@define-color foreground #f2f4f8;
-
-@define-color black #252525;
-@define-color reddish #ee5396;
-@define-color green #25be6a;
-@define-color pink #f4b8e4;
-@define-color lightblue #78a9ff;
-@define-color lavender #cba6f7;
+@import "colors.css";
 
 * {
   font-family:
@@ -18,148 +10,135 @@
 }
 
 window#waybar {
-  background-color: alpha(@background, 1); /* base05 */
-  color: @lavender;
+  background-color: @surface_container;
   font-weight: bold;
   padding: 0;
   margin: 0;
 }
+
+.modules-left {
+  padding: 0;
+  margin-left: 5px;
+}
+
+.modules-center {
+  padding: 0;
+  margin: 0;
+}
+
+.modules-right {
+  padding: 0;
+  margin-right: 5px;
+}
+
+.modules-right > widget > * {
+  margin: 0 7px;
+}
+
+#user {
+  color: @primary;
+}
+
 button {
-  box-shadow: inset 0 -3px transparent;
-  border: none;
   border-radius: 0;
 }
 
 #workspaces {
-  padding: 0px 7px;
+  padding: 0px 5px;
 }
 
 #workspaces button {
   padding: 0px 10px;
-  color: alpha(@foreground, 1);
+  color: @on_surface;
   transition: all 0.2s ease;
 }
 
 #workspaces button:hover {
-  color: #fff;
   border: none;
   transition: all 0.2s ease;
-  background-color: @pink;
-}
-
-#workspaces button.active {
-  color: #fff;
-  border: none;
-  background-color: @lavender;
-}
-
-#workspaces button.urgent {
-  color: #fff;
-  border: none;
-  animation: blink 1s steps(2, end) infinite;
-}
-
-#workspaces button.empty {
-  color: alpha(@foreground, 0.3);
-  border: none;
+  background-color: @surface_container_highest;
+  color: @on_surface;
 }
 
 #workspaces button.empty:hover {
   color: #fff;
   border: none;
   transition: all 0.2s ease;
-  background-color: @pink;
+  background-color: @surface_container_highest;
+  color: @on_surface;
 }
 
-#workspaces button.empty.active {
+#workspaces button.active {
   color: #fff;
+  border: none;
+  background-color: @primary;
+  color: @on_primary;
+}
+
+#workspaces button.urgent {
+  background: @error;
+  color: @on_error;
+  border: none;
+  animation: blink 1s steps(2, end) infinite;
+}
+
+#workspaces button.empty {
+  color: alpha(@on_surface, 0.4);
   border: none;
 }
 
+#workspaces button.empty.active {
+  background: @primary;
+  color: @on_primary;
+  border: none;
+}
+
+#custom-spotify {
+  color: @tertiary;
+}
+
 #clock {
-  color: #fff;
+  color: @on_background;
   font-size: 16px;
   font-weight: bold;
-  margin-left: -40px;
-  background-color: transparent;
 }
 #language {
-  color: #fff;
+  color: @on_background;
   font-size: 16px;
   font-weight: bold;
 }
-#window,
-.modules-left > widget:first-child > #workspaces {
-  margin-left: 2px;
+
+#network {
+  color: @secondary;
 }
 
 #pulseaudio {
   font-size: 14px;
-  color: @pink;
-  padding: 0 7px;
-}
-
-#custom-expand-icon {
-  color: @lightblue;
-  padding: 0 7px;
-}
-
-#tray {
-  margin: 0 7px;
+  color: @tertiary;
 }
 
 #pulseaudio.muted {
-  color: @reddish;
+  color: @error;
 }
 
-#network {
-  font-size: 15px;
-  color: @lavender;
-  padding: 0 7px;
-  margin: 0;
+#custom-expand-icon {
+  color: @outline;
+  margin-right: 1px;
 }
 
-#custom-power {
-  color: @reddish;
-  padding: 0 7px 0 3px;
-  font-size: 18px;
-  font-weight: 600;
-}
-
-.modules-left {
-  background-color: @background;
-  border-radius: 0px 0px 10px;
-  padding: 0 5px;
-  margin: 0px 0px 0px 0px;
-}
-
-.modules-center {
-  background-color: @background;
-  border-radius: 0 0 10px 10px;
-  padding: 0 10px;
-  margin: 0px 0px 0px 0px;
-}
-
-.modules-right {
-  background-color: @background;
-  border-radius: 0 0 0 10px;
-  padding: 0 5px 0 0;
-  margin: 0px 0px 0px 0px;
-}
-
-#custom-spotify {
-  color: @green;
-  padding-right: 0px;
+#custom-notifications {
+  color: @secondary;
+  margin-left: 0px;
 }
 
 @keyframes blink {
   0% {
-    background-color: @reddish;
+    background-color: @error;
   }
   50% {
     background-color: transparent;
   }
   100% {
-    background-color: @reddish;
+    background-color: @error;
   }
 }

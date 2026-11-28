@@ -1,0 +1,149 @@
+@import "colors.css";
+@define-color background #232634;
+@define-color foreground #f2f4f8;
+
+@define-color black #252525;
+@define-color reddish #ee5396;
+@define-color green #25be6a;
+@define-color pink #f4b8e4;
+@define-color lightblue #78a9ff;
+@define-color mauve #cba6f7;
+
+* {
+  font-family:
+    GeistMono Nerd Font,
+    Symbols Nerd Font;
+  font-weight: 600;
+  font-size: 15px;
+  min-height: 0;
+}
+
+window#waybar {
+  background-color: @background;
+  font-weight: bold;
+  padding: 0;
+  margin: 0;
+}
+
+.modules-left {
+  padding: 0;
+  margin-left: 5px;
+}
+
+.modules-center {
+  padding: 0;
+  margin: 0;
+}
+
+.modules-right {
+  padding: 0;
+  margin-right: 5px;
+}
+
+.modules-right > widget > * {
+  margin: 0 7px;
+}
+
+#user {
+  color: @mauve;
+}
+
+button {
+  border-radius: 0;
+}
+
+#workspaces {
+  padding: 0px 5px;
+}
+
+#workspaces button {
+  padding: 0px 10px;
+  color: alpha(@foreground, 1);
+  transition: all 0.2s ease;
+}
+
+#workspaces button:hover {
+  border: none;
+  transition: all 0.2s ease;
+  background-color: @pink;
+}
+
+#workspaces button.active {
+  color: #fff;
+  border: none;
+  background-color: @mauve;
+}
+
+#workspaces button.urgent {
+  color: #fff;
+  border: none;
+  animation: blink 1s steps(2, end) infinite;
+}
+
+#workspaces button.empty {
+  color: alpha(@foreground, 0.3);
+  border: none;
+}
+
+#workspaces button.empty:hover {
+  color: #fff;
+  border: none;
+  transition: all 0.2s ease;
+  background-color: @pink;
+}
+
+#workspaces button.empty.active {
+  color: #fff;
+  border: none;
+}
+
+#custom-spotify {
+  color: @green;
+}
+
+#clock {
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  background-color: transparent;
+}
+#language {
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+#network {
+  color: @mauve;
+}
+
+#pulseaudio {
+  font-size: 14px;
+  color: @pink;
+}
+
+#pulseaudio.muted {
+  color: @reddish;
+}
+
+#custom-expand-icon {
+  color: @lightblue;
+  margin-right: 1px;
+}
+
+#custom-notifications {
+  color: @mauve;
+  margin-left: 0px;
+}
+
+@keyframes blink {
+  0% {
+    background-color: @reddish;
+  }
+  50% {
+    background-color: transparent;
+  }
+  100% {
+    background-color: @reddish;
+  }
+}

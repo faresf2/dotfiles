@@ -9,7 +9,7 @@ local sc_area = [[grim -g "$(slurp -d)" - | wl-copy && notify-send "Captured Scr
 
 local clipboard =
 	[[cliphist list | rofi -dmenu -p "" -display-columns 2 -theme ~/.config/rofi/launchers/style-1-emoji.rasi| cliphist decode | wl-copy]]
-local emoji = [[rofi -modi emoji -show emoji -theme ~/.config/rofi/launchers/style-1-emoji.rasi]]
+local emoji = [[rofi -modi emoji -show emoji -theme ~/.config/rofi/launchers/style-1-emoji.rasi -emoji-mode copy]]
 
 -- Master keybind to disable all binds
 hl.bind("SUPER + SHIFT + P", hl.dsp.submap("clean"))
@@ -95,5 +95,25 @@ hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- Global keybinds for discord mute/deafen
-hl.bind("F6", hl.dsp.pass({ window = "class:^(discord)$" }))
-hl.bind("PAGE_DOWN", hl.dsp.pass({ window = "class:^(discord)$" }))
+-- hl.bind("F6", hl.dsp.pass({ window = "class:^(discord)$" }))
+-- hl.bind("PAGE_DOWN", hl.dsp.pass({ window = "class:^(discord)$" }))
+
+-- Vesktop Mute and Deafen toggles.
+hl.bind(
+	"F6",
+	hl.dsp.exec_cmd('echo "run-shortcut toggleMute" | socat - UNIX-CONNECT:/run/user/1000/vesktop.sock'),
+	{ non_consuming = true }
+)
+hl.bind(
+	"PAGE_DOWN",
+	hl.dsp.exec_cmd('echo "run-shortcut toggleDeafen" | socat - UNIX-CONNECT:/run/user/1000/vesktop.sock'),
+	{ non_consuming = true }
+)
+
+-- Zoom Binds
+local function zoom()
+	local current = hl.get_config("cursor.zoom_factor")
+	hl.config({ cursor = { zoom_factor = (current == 1) and 7 or 1 } })
+end
+
+hl.bind("SUPER + SHIFT + mouse:274", zoom)

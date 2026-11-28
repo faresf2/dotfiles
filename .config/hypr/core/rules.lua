@@ -4,7 +4,7 @@ hl.workspace_rule({ workspace = "2", monitor = "DP-3", persistent = true })
 hl.workspace_rule({ workspace = "3", monitor = "DP-3", persistent = true })
 hl.workspace_rule({ workspace = "4", monitor = "DP-3", persistent = true })
 hl.workspace_rule({ workspace = "5", monitor = "DP-3", persistent = true })
-hl.workspace_rule({ workspace = "6", monitor = "HDMI-A-1", persistent = true })
+-- hl.workspace_rule({ workspace = "6", monitor = "HDMI-A-1", default = true })
 
 -- Window Rules
 hl.window_rule({
@@ -32,7 +32,7 @@ hl.window_rule({
 	match = { class = "[sS]potify" },
 	float = true,
 	size = { 1100, 650 },
-	workspace = "4",
+	workspace = "4 silent",
 })
 
 hl.window_rule({
@@ -41,7 +41,16 @@ hl.window_rule({
 	float = true,
 	center = true,
 	size = { 1280, 720 },
-	workspace = "5",
+	workspace = "5 silent",
+})
+
+hl.window_rule({
+	name = "vesktop-floating-workspace5",
+	match = { class = "vesktop" },
+	float = true,
+	center = true,
+	size = { 1280, 720 },
+	workspace = "5 silent",
 })
 
 hl.window_rule({

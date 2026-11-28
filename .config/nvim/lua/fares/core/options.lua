@@ -34,7 +34,7 @@ vim.opt.background = "dark"
 vim.opt.scrolloff = 8
 vim.opt.signcolumn = "yes"
 
-vim.opt.backspace = {"start", "eol", "indent"}
+vim.opt.backspace = { "start", "eol", "indent" }
 
 vim.opt.splitright = true
 vim.opt.splitbelow = true
@@ -48,3 +48,8 @@ vim.opt.hlsearch = true
 
 vim.opt.mouse = "a"
 vim.g.editorconfig = true
+
+-- lua shit
+vim.opt_local.suffixesadd:prepend(".lua")
+vim.opt_local.suffixesadd:prepend("init.lua")
+vim.opt_local.path:prepend(vim.fn.stdpath("config") .. "/lua")

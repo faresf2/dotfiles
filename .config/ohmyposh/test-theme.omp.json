@@ -1,0 +1,70 @@
+{
+  "$schema": "https://githubusercontent.com",
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "foreground": "yellow",
+          "style": "plain",
+          "template": "➜ ",
+          "type": "session"
+        },
+        {
+          "foreground": "cyan",
+          "properties": {
+            "style": "full"
+          },
+          "style": "plain",
+          "template": "{{ $parts := splitList \"/\" .Path }}{{ if le (len $parts) 3 }}{{ .Path }}{{ else }}{{ first $parts }}/.../{{ last $parts }}{{ end }} ",
+          "type": "path"
+        },
+        {
+          "foreground": "blue",
+          "style": "powerline",
+          "template": "(\ue626{{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}) ",
+          "type": "go"
+        },
+        {
+          "foreground": "magenta",
+          "style": "powerline",
+          "template": "(\ue235 {{ if .Error }}{{ .Error }}{{ else }}{{ if .Venv }}{{ .Venv }} {{ end }}{{ .Full }}{{ end }}) ",
+          "type": "python"
+        },
+        {
+          "foreground": "cyan",
+          "properties": {
+            "branch_icon": ""
+          },
+          "style": "plain",
+          "template": "<yellow>git(</>{{ .HEAD }}<yellow>)</>",
+          "type": "git"
+        }
+      ]
+    },
+    {
+      "type": "rprompt",
+      "overflow": "hidden",
+      "segments": [
+        {
+          "type": "executiontime",
+          "style": "plain",
+          "foreground": "red",
+          "template": "{{ .FormattedMs }}",
+          "properties": {
+            "threshold": 3000
+          }
+        }
+      ]
+    }
+  ],
+  "transient_prompt": {
+    "foreground": "yellow",
+    "style": "plain",
+    "template": "➜ "
+  },
+  "final_space": true,
+  "version": 3
+}
